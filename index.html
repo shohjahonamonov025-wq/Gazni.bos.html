@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 To'htab Qolma Atlet</title>
+    <meta name="theme-color" content="#000000">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { 
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23000000" width="100" height="100"/><path fill="%23ffd700" opacity="0.2" d="M30,30L70,30L70,70L30,70Z" /></svg>');
+            background-size: cover;
+            color: white; 
+            min-height: 100vh; 
+            padding: 20px; 
+            text-align: center;
+        }
+        .container { 
+            max-width: 100%; 
+            margin: 0 auto; 
+            background: rgba(0, 0, 0, 0.8); 
+            border-radius: 20px; 
+            padding: 25px; 
+            box-shadow: 0 0 50px rgba(255,255,255,0.1);
+            border: 2px solid #ffd700;
+        }
+        header { 
+            margin-bottom: 25px; 
+            padding-bottom: 15px; 
+            border-bottom: 3px solid #ffd700; 
+        }
+        h1 { 
+            font-size: 32px; 
+            margin-bottom: 10px; 
+            color: #ffd700; 
+            text-shadow: 0 0 20px #ffd700;
+            font-weight: bold;
+        }
+        .motivation {
+            font-size: 20px;
+            color: #ff6b35;
+            font-style: italic;
+            margin: 15px 0;
+            text-shadow: 0 0 15px #ff6b35;
+            font-weight: bold;
+        }
+        .category { 
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            color: black;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .exercise-card { 
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            border-radius: 15px; 
+            padding: 20px; 
+            margin: 20px 0; 
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 20px rgba(255,215,0,0.3);
+        }
+        .exercise-title { 
+            font-size: 22px; 
+            color: #ffd700; 
+            margin-bottom: 15px; 
+            font-weight: bold;
+        }
+        .exercise-description { 
+            margin-bottom: 15px; 
+            line-height: 1.6; 
+            color: #cccccc;
+        }
+        .exercise-details { 
+            background: rgba(255,215,0,0.1); 
+            padding: 12px; 
+            border-radius: 10px; 
+            margin: 10px 0; 
+            border: 1px solid #ffd700;
+        }
+        .benefit { 
+            color: #00b4d8; 
+            font-style: italic; 
+            margin-top: 10px;
+        }
+        .btn { 
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            color: #000; 
+            border: none; 
+            padding: 16px; 
+            border-radius: 50px; 
+            font-weight: bold; 
+            width: 100%; 
+            margin: 15px 0; 
+            font-size: 18px; 
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+        footer { 
+            margin-top: 30px; 
+            padding-top: 20px; 
+            border-top: 2px solid rgba(255,215,0,0.3); 
+        }
+        
+        /* Login va registratsiya formasi uchun yangi stillar */
+        .auth-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+        .auth-form {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #ffd700;
+            width: 100%;
+            max-width: 400px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffd700;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ffd700;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        .day-selector {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .day-btn {
+            background: rgba(255,215,0,0.2);
+            color: white;
+            border: 1px solid #ffd700;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            flex: 1;
+            margin: 5px;
+            min-width: 40px;
+        }
+        .day-btn.active {
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            color: black;
+            font-weight: bold;
+        }
+        .hidden {
+            display: none;
+        }
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        .auth-tab.active {
+            border-bottom: 2px solid #ffd700;
+            color: #ffd700;
+            font-weight: bold;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: rgba(255,215,0,0.1);
+            border-radius: 10px;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .progress-bar {
+            height: 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        .exercise-image {
+            width: 100%;
+            border-radius: 10px;
+            margin: 10px 0;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-style: italic;
+            text-shadow: 0 0 10px rgba(0,0,0,0.7);
+            position: relative;
+            overflow: hidden;
+        }
+        .exercise-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 1;
+        }
+        .exercise-image span {
+            position: relative;
+            z-index: 2;
+            font-weight: bold;
+            color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <!-- Kirish/Registratsiya qismi -->
+    <div id="authPage" class="container auth-container">
+        <div class="auth-form">
+            <h1>🏆 TO'HTAB QOLMA ATLET</h1>
+            <p class="motivation">"YOLDA KO'RISHAMIZ, ATLET!"</p>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="loginTab" onclick="showLoginForm()">KIRISH</div>
+                <div class="auth-tab" id="registerTab" onclick="showRegisterForm()">RO'YXATDAN O'TISH</div>
+            </div>
+            
+            <div id="loginForm">
+                <div class="input-group">
+                    <label for="loginEmail">Elektron pochta</label>
+                    <input type="email" id="loginEmail" placeholder="Elektron pochtangiz">
+                </div>
+                
+                <div class="input-group">
+                    <label for="loginPassword">Parol</label>
+                    <input type="password" id="loginPassword" placeholder="Parolingiz">
+                </div>
+                
+                <button class="btn" onclick="login()">KIRISH</button>
+            </div>
+            
+            <div id="registerForm" class="hidden">
+                <div class="input-group">
+                    <label for="regName">Ism</label>
+                    <input type="text" id="regName" placeholder="Ismingiz">
+                </div>
+                
+                <div class="input-group">
+                    <label for="regEmail">Elektron pochta</label>
+                    <input type="email" id="regEmail" placeholder="Elektron pochtangiz">
+                </div>
+                
+                <div class="input-group">
+                    <label for="regPassword">Parol</label>
+                    <input type="password" id="regPassword" placeholder="Parol (kamida 6 ta belgi)">
+                </div>
+                
+                <div class="input-group">
+                    <label for="regConfirmPassword">Parolni tasdiqlash</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Parolni qayta kiriting">
+                </div>
+                
+                <button class="btn" onclick="register()">RO'YXATDAN O'TISH</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Asosiy kontent (dastlab yashirin) -->
+    <div id="mainContent" class="container hidden">
+        <header>
+            <div class="user-profile">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div>
+                        <div id="userName">Atlet</div>
+                        <div id="userLevel">Boshlang'ich daraja</div>
+                    </div>
+                </div>
+                <button class="btn" onclick="logout()" style="width: auto; padding: 8px 15px;">CHIQISH</button>
+            </div>
+            
+            <h1>🏆 TO'HTAB QOLMA ATLET</h1>
+            <div class="motivation">
+                "YOLDA KO'RISHAMIZ, <span id="userNameHeader">ATLET</span>!"
+            </div>
+            <p>💪 <span id="currentDay">Birinchi kun</span> - <span id="muscleGroup">Biceps va Orqa mushaklar</span></p>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="dayProgress"></div>
+            </div>
+            <div>Kun bajarilishi: <span id="progressText">0%</span></div>
+        </header>
+
+        <!-- Kun tanlovi -->
+        <div class="day-selector">
+            <div class="day-btn active" onclick="selectDay(1)">1</div>
+            <div class="day-btn" onclick="selectDay(2)">2</div>
+            <div class="day-btn" onclick="selectDay(3)">3</div>
+            <div class="day-btn" onclick="selectDay(4)">4</div>
+            <div class="day-btn" onclick="selectDay(5)">5</div>
+            <div class="day-btn" onclick="selectDay(6)">6</div>
+            <div class="day-btn" onclick="selectDay(7)">7</div>
+        </div>
+
+        <!-- Mashqlar kontenti -->
+        <div id="exercisesContent">
+            <!-- Mashqlar JavaScript orqali yuklanadi -->
+        </div>
+
+        <button class="btn" onclick="startWorkout()">🎯 MASHQNI BOSHLASH</button>
+        
+        <footer>
+            <p>💪 <strong id="footerDay">BIRINCHI KUN</strong> - Asosiy dastur</p>
+            <p>© 2025 To'htab Qolma Atlet | Barcha huquqlar himoyalangan</p>
+        </footer>
+    </div>
+
+    <script>
+        // Foydalanuvchi ma'lumotlari
+        let users = JSON.parse(localStorage.getItem('fitnessAppUsers')) || {};
+        let currentUser = null;
+        let currentDay = 1;
+        
+        // Mashq rejalari va rasmlari
+        const workoutPlans = {
+            1: {
+                day: "Birinchi kun",
+                muscleGroup: "Biceps va Orqa mushaklar",
+                exercises: [
+                    {
+                        category: "🏋️‍♂️ БИЦЕПС (Ikki juft gantel bilan)",
+                        title: "1. СГИБАНИЯ НА БИЦЕПС",
+                        description: "Tik turib, tirsaklaringizni tanangizga yopishing. Gantellarni elkangacha ko'taring.",
+                        reps: "3x12",
+                        difficulty: "O'rta",
+                        benefit: "Rivojlantiradi: Biceps, old qo'l",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600"
+                    },
+                    {
+                        category: "🏋️‍♂️ БИЦЕПС (Ikki juft gantel bilan)",
+                        title: "2. МОЛОТКИ (Молотковые сгибания)",
+                        description: "Gantellarni vertikal usulda ushlab, tirsaklaringizni harakatlantirmay egining.",
+                        reps: "3x12",
+                        difficulty: "O'rta",
+                        benefit: "Rivojlantiradi: Biceps, brachialis",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1536922246289-88c42f957773?w=600"
+                    },
+                    {
+                        category: "🏋️‍♂️ БИЦЕПС (Ikki juft gantel bilan)",
+                        title: "3. КОНЦЕНТРИРОВАННЫЕ СГИБАНИЯ",
+                        description: "O'tirib, tirsagingizni soningizga qo'ying. Bir vaqtning o'zida bir qo'l bilan egining.",
+                        reps: "3x10 (har qo'l)",
+                        difficulty: "Yuqori",
+                        benefit: "Izolyatsiya qiladi: Biceps, biceps cho'qqisi",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1517344884509-a0c97ec11bcc?w=600"
+                    },
+                    {
+                        category: "💪 СПИНА (Orqa mushaklar)",
+                        title: "1. ТЯГА ГАНТЕЛИ В НАКЛОНЕ",
+                        description: "Oldinga egiling, orqangizni tik tuting. Gantelni belgingizgacha torting.",
+                        reps: "3x12",
+                        difficulty: "O'rta",
+                        benefit: "Rivojlantiradi: Keng mushaklar, orqa mushaklar",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1541534741688-6078c520bf22?w=600"
+                    },
+                    {
+                        category: "💪 СПИНА (Orqa mushaklar)",
+                        title: "2. ТЯГА ДВУХ ГАНТЕЛЕЙ",
+                        description: "Oldinga egiling, ikkala gantelni bir vaqtda belgingizgacha torting.",
+                        reps: "3x12",
+                        difficulty: "O'rta",
+                        benefit: "Rivojlantiradi: Butun orqa mushaklar",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600"
+                    },
+                    {
+                        category: "💪 СПИНА (Orqa mushaklar)",
+                        title: "3. ШРАГИ С ГАНТЕЛЯМИ",
+                        description: "Tik turib, elkalaringizni iloji boricha baland ko'taring.",
+                        reps: "3x15",
+                        difficulty: "Oson",
+                        benefit: "Rivojlantiradi: Trapetsiya, bo'yin mushaklari",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1571019614244-c6fe8ca2d0c4?w=600"
+                    }
+                ]
+            },
+            2: {
+                day: "Ikkinchi kun",
+                muscleGroup: "Ko'krak va Triceps",
+                exercises: [
+                    {
+                        category: "💪 КОКРАК (Ko'krak mushaklari)",
+                        title: "1. ГАНТЕЛЬ ЖИМ ЛЕЖА",
+                        description: "Yotgan holda, gantellarni ko'krak qafasigacha tushirib, yuqoriga ko'taring.",
+                        reps: "4x10",
+                        difficulty: "Yuqori",
+                        benefit: "Rivojlantiradi: Ko'krak mushaklari, oldingi delta",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600"
+                    },
+                    {
+                        category: "💪 КОКРАК (Ko'krak mushaklari)",
+                        title: "2. РАЗВОДКА ГАНТЕЛЕЙ ЛЕЖА",
+                        description: "Yotgan holda, qo'llaringizni yonlarga qarab cho'zib, ko'krakni cho'zishing.",
+                        reps: "3x12",
+                        difficulty: "O'rta",
+                        benefit: "Rivojlantiradi: Ko'krakning tashqi qismlari",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1534367507877-0edd93bd013b?w=600"
+                    },
+                    {
+                        category: "💪 КОКРАК (Ko'krak mushaklari)",
+                        title: "3. ПУШОВЕР С ГАНТЕЛЬЮ",
+                        description: "Yotgan holda, bitta gantelni bosh orqasiga cho'zib, ko'krakni cho'zishing.",
+                        reps: "3x12",
+                        difficulty: "O'rta",
+                        benefit: "Rivojlantiradi: Ko'krak va orqa mushaklar",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?w=600"
+                    },
+                    {
+                        category: "💪 ТРИЦЕПС (Triceps mushaklari)",
+                        title: "1. ФРАНЦУЗСКИЙ ЖИМ",
+                        description: "O'tirib yoki yotib, gantelni bosh orqasiga tushirib, tricepsni ishlating.",
+                        reps: "3x12",
+                        difficulty: "O'rta",
+                        benefit: "Rivojlantiradi: Tricepsning asosiy qismi",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=600"
+                    },
+                    {
+                        category: "💪 ТРИЦЕПС (Triceps mushaklari)",
+                        title: "2. РАЗГИБАНИЯ НА ТРИЦЕПС",
+                        description: "Oldinga egilib, tirsaklaringizni tanangizga yopib, tricepsni ishlating.",
+                        reps: "3x12",
+                        difficulty: "O'rta",
+                        benefit: "Rivojlantiradi: Tricepsning pastki qismi",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?w=600"
+                    },
+                    {
+                        category: "💪 ТРИЦЕПС (Triceps mushaklari)",
+                        title: "3. ЖИМ ГАНТЕЛИ ИЗ-ЗА ГОЛОВЫ",
+                        description: "O'tirib, gantelni bosh orqasidan yuqoriga ko'taring.",
+                        reps: "3x10",
+                        difficulty: "Yuqori",
+                        benefit: "Rivojlantiradi: Butun triceps mushaklari",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1517344884509-a0c97ec11bcc?w=600"
+                    }
+                ]
+            },
+            3: {
+                day: "Uchinchi kun",
+                muscleGroup: "Yelka va Oyoq mushaklari",
+                exercises: [
+                    {
+                        category: "💪 ДЕЛЬТЫ (Yelka mushaklari)",
+                        title: "1. ЖИМ ГАНТЕЛЕЙ СИДЯ",
+                        description: "O'tirib, gantellarni yelkalardan yuqoriga ko'taring.",
+                        reps: "4x10",
+                        difficulty: "Yuqori",
+                        benefit: "Rivojlantiradi: Oldingi va o'rta delta",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600"
+                    },
+                    {
+                        category: "💪 ДЕЛЬТЫ (Yelka mushaklari)",
+                        title: "2. МАХИ ГАНТЕЛЯМИ В СТОРОНЫ",
+                        description: "Tik turib, qo'llaringizni yonlarga ko'taring.",
+                        reps: "3x15",
+                        difficulty: "O'rta",
+                        benefit: "Rivojlantiradi: O'rta delta",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1536922246289-88c42f957773?w=600"
+                    },
+                    {
+                        category: "💪 ДЕЛЬТЫ (Yelka mushaklari)",
+                        title: "3. ПОДЪЕМ ГАНТЕЛЕЙ ПЕРЕД СОБОЙ",
+                        description: "Tik turib, qo'llaringizni oldinga ko'taring.",
+                        reps: "3x12",
+                        difficulty: "O'rta",
+                        benefit: "Rivojlantiradi: Oldingi delta",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1541534741688-6078c520bf22?w=600"
+                    },
+                    {
+                        category: "🦵 НОГИ (Oyoq mushaklari)",
+                        title: "1. ПРИСЕДАНИЯ С ГАНТЕЛЯМИ",
+                        description: "Gantellarni yelkalaringizda ushlab, choptirg'achga o'tiring.",
+                        reps: "4x12",
+                        difficulty: "Yuqori",
+                        benefit: "Rivojlantiradi: Son, dumba va boldir mushaklari",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=600"
+                    },
+                    {
+                        category: "🦵 НОГИ (Oyoq mushaklari)",
+                        title: "2. ВЫПАДЫ С ГАНТЕЛЯМИ",
+                        description: "Har bir oyoq bilan oldinga qadam qo'yib, tizzangizni buking.",
+                        reps: "3x10 (har oyoq)",
+                        difficulty: "O'rta",
+                        benefit: "Rivojlantiradi: Son va dumba mushaklari",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1549060279-7e168fce7090?w=600"
+                    },
+                    {
+                        category: "🦵 НОГИ (Oyoq mushaklari)",
+                        title: "3. ПОДЪЕМЫ НА НОСКИ",
+                        description: "Gantellarni qo'llaringizda ushlab, oyoq barmoqlaringizda turib ko'tariling.",
+                        reps: "4x20",
+                        difficulty: "Oson",
+                        benefit: "Rivojlantiradi: Boldir mushaklari",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1599552685215-9fa0b6d203b9?w=600"
+                    }
+                ]
+            },
+            4: {
+                day: "To'rtinchi kun",
+                muscleGroup: "Dam olish kuni",
+                exercises: [
+                    {
+                        category: "🧘‍♂️ ДАМ ОЛИШ",
+                        title: "1. STRETCHING (Cho'zish)",
+                        description: "Barcha mushak guruhlarini 10-15 daqiqa cho'zing.",
+                        reps: "1x1",
+                        difficulty: "Oson",
+                        benefit: "Mushaklarni bo'shashishi va regeneratsiyasi",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=600"
+                    },
+                    {
+                        category: "🧘‍♂️ ДАМ ОЛИШ",
+                        title: "2. YURISH Yoki YENGIL YUGURISH",
+                        description: "30 daqiqa yurish yoki yengil yugurish.",
+                        reps: "1x1",
+                        difficulty: "Oson",
+                        benefit: "Yurak-qon tomir tizimini mustahkamlash",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=600"
+                    },
+                    {
+                        category: "🧘‍♂️ ДАМ ОЛИШ",
+                        title: "3. TO'LIQ DAM OLISH",
+                        description: "Tana va mushaklaringizga to'liq dam olish imkoniyati bering.",
+                        reps: "1x1",
+                        difficulty: "Oson",
+                        benefit: "Mushaklarning to'liq tiklanishi",
+                        completed: false,
+                        image: "https://images.unsplash.com/photo-1549060279-7e168fce7090?w=600"
+                    }
+                ]
+            }
+        };
+
+        // Formalar ko'rinishi
+        function showLoginForm() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('loginTab').classList.add('active');
+            document.getElementById('registerTab').classList.remove('active');
+        }
+        
+        function showRegisterForm() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+            document.getElementById('loginTab').classList.remove('active');
+            document.getElementById('registerTab').classList.add('active');
+        }
+        
+        // Registratsiya funktsiyasi
+        function register() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            if (!name || !email || !password || !confirmPassword) {
+                alert('Iltimos, barcha maydonlarni to\'ldiring!');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Parol kamida 6 ta belgidan iborat bo\'lishi kerak!');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Parollar mos kelmadi!');
+                return;
+            }
+            
+            if (users[email]) {
+                alert('Bu elektron pochta bilan allaqachon ro\'yxatdan o\'tilgan!');
+                return;
+            }
+            
+            // Yangi foydalanuvchini qo'shamiz
+            users[email] = {
+                name: name,
+                password: password,
+                progress: {},
+                level: "Boshlang'ich daraja"
+            };
+            
+            // Ma'lumotlarni saqlaymiz
+            localStorage.setItem('fitnessAppUsers', JSON.stringify(users));
+            
+            alert('Muvaffaqiyatli ro\'yxatdan o\'tdingiz! Endi tizimga kiring.');
+            showLoginForm();
+        }
+        
+        // Login funktsiyasi
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                alert('Iltimos, elektron pochta va parolni kiriting!');
+                return;
+            }
+            
+            if (!users[email]) {
+                alert('Bunday foydalanuvchi topilmadi!');
+                return;
+            }
+            
+            if (users[email].password !== password) {
+                alert('Noto\'g\'ri parol!');
+                return;
+            }
+            
+            // Foydalanuvchini tizimga kiritamiz
+            currentUser = email;
+            
+            // UI ni yangilaymiz
+            document.getElementById('authPage').classList.add('hidden');
+            document.getElementById('mainContent').classList.remove('hidden');
+            document.getElementById('userName').textContent = users[email].name;
+            document.getElementById('userNameHeader').textContent = users[email].name;
+            document.getElementById('userAvatar').textContent = users[email].name.charAt(0).toUpperCase();
+            
+            // Progressni yuklaymiz
+            loadUserProgress();
+            loadWorkoutPlan(currentDay);
+        }
+        
+        // Chiqish funktsiyasi
+        function logout() {
+            currentUser = null;
+            document.getElementById('authPage').classList.remove('hidden');
+            document.getElementById('mainContent').classList.add('hidden');
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+        
+        // Kunni tanlash funktsiyasi
+        function selectDay(day) {
+            currentDay = day;
+            
+            // Barcha tugmalardan active klassini olib tashlaymiz
+            document.querySelectorAll('.day-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Tanlangan tugmaga active klassini qo'shamiz
+            document.querySelectorAll('.day-btn')[day-1].classList.add('active');
+            
+            // Mashq rejasini yuklaymiz
+            loadWorkoutPlan(day);
+        }
+        
+        // Foydalanuvchi progressini yuklash
+        function loadUserProgress() {
+            if (!currentUser) return;
+            
+            const userProgress = users[currentUser].progress;
+            
+            // Agar bu kun uchun progress mavjud bo'lmasa, yaratamiz
+            if (!userProgress[currentDay]) {
+                userProgress[currentDay] = {
+                    completed: 0,
+                    total: workoutPlans[currentDay].exercises.length
+                };
+                // Yangilangan ma'lumotlarni saqlaymiz
+                localStorage.setItem('fitnessAppUsers', JSON.stringify(users));
+            }
+            
+            // Progress bari va matnini yangilaymiz
+            const progressPercent = (userProgress[currentDay].completed / userProgress[currentDay].total) * 100;
+            document.getElementById('dayProgress').style.width = progressPercent + '%';
+            document.getElementById('progressText').textContent = Math.round(progressPercent) + '%';
+        }
+        
+        // Mashq rejasini yuklash funktsiyasi
+        function loadWorkoutPlan(day) {
+            const plan = workoutPlans[day];
+            
+            // Sarlavhalarni yangilaymiz
+            document.getElementById('currentDay').textContent = plan.day;
+            document.getElementById('muscleGroup').textContent = plan.muscleGroup;
+            document.getElementById('footerDay').textContent = plan.day.toUpperCase();
+            
+            // Foydalanuvchi progressini yuklaymiz
+            loadUserProgress();
+            
+            // Mashqlarni yuklaymiz
+            const exercisesContainer = document.getElementById('exercisesContent');
+            exercisesContainer.innerHTML = '';
+            
+            let currentCategory = '';
+            
+            plan.exercises.forEach((exercise, index) => {
+                // Agar kategoriya o'zgarsa, yangi kategoriya yaratamiz
+                if (exercise.category !== currentCategory) {
+                    currentCategory = exercise.category;
+                    const categoryElement = document.createElement('div');
+                    categoryElement.className = 'category';
+                    categoryElement.textContent = exercise.category;
+                    exercisesContainer.appendChild(categoryElement);
+                }
+                
+                // Mashq kartasini yaratamiz
+                const exerciseCard = document.createElement('div');
+                exerciseCard.className = 'exercise-card';
+                exerciseCard.innerHTML = `
+                    <h3 class="exercise-title">${exercise.title}</h3>
+                    <div class="exercise-image" style="background-image: url('${exercise.image}')">
+                        <span>Mashq ko'rinishi</span>
+                    </div>
+                    <p class="exercise-description">${exercise.description}</p>
+                    <div class="exercise-details">
+                        <strong>🔢 Takrorlar:</strong> ${exercise.reps} | <strong>⚡ Qiyinlik:</strong> ${exercise.difficulty}
+                    </div>
+                    <div class="benefit">✅ ${exercise.benefit}</div>
+                    <button class="btn" onclick="completeExercise(${index})" style="margin-top: 10px;">✅ BAJARILDI</button>
+                `;
+                
+                exercisesContainer.appendChild(exerciseCard);
+            });
